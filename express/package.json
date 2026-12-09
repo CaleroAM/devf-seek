@@ -1,0 +1,15 @@
+{
+  "name": "devf-seek-server",
+  "version": "1.0.0",
+  "description": "Servidor Express de DevfSeek",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "packageManager": "pnpm@11.5.2",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

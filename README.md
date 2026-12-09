@@ -5,7 +5,7 @@ Mi clon sencillo de ChatGPT/DeepSeek para el módulo de React Avanzado de DEV.F.
 - `parte-1` → interfaz del chat con Tailwind y validación con React Hook Form ✅
 - `parte-2` → conexión con la IA local (Ollama), historial de chats, contexto y useReducer ✅
 - `parte-3` → useContext para el estado global ✅
-- `parte-4` → servidor con Express
+- `parte-4` → servidor con Express ✅
 
 ## Parte 1
 
@@ -33,7 +33,20 @@ Mi clon sencillo de ChatGPT/DeepSeek para el módulo de React Avanzado de DEV.F.
 - Nuevo panel de ajustes ⚙️ y aviso si Ollama no está corriendo
 - La configuración también se guarda en localStorage
 
+## Parte 4
+
+- Agregué la carpeta `express/` con un servidor de **Express** que responde **Hola Mundo** (más detalles en `express/README.md`)
+- También tiene `GET /api/saludo` que responde en JSON, y el front lo usa para mostrar arriba si el servidor está conectado o apagado
+
+## Cómo correrlo
+
 ```bash
 pnpm install
-pnpm dev
+pnpm dev                 # el chat en http://localhost:5173
+
+# en otra terminal, el servidor
+cd express && pnpm install && cd ..
+pnpm server              # http://localhost:8080
 ```
+
+Para que el chat responda necesitas Ollama corriendo con el modelo `deepseek-r1:1.5b` (ver `src/api/ollama.md`).
