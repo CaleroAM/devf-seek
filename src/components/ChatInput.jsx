@@ -1,9 +1,9 @@
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { SendHorizontal } from 'lucide-react'
+import { SendHorizontal, Square } from 'lucide-react'
 import { messageSchema } from '../schema'
 
-export default function ChatInput({ onSend, disabled }) {
+export default function ChatInput({ onSend, onStop, cargando }) {
   const {
     register,
     handleSubmit,
@@ -15,12 +15,13 @@ export default function ChatInput({ onSend, disabled }) {
   const texto = useWatch({ control, name: 'text' }) ?? ''
 
   const onSubmit = (data) => {
+    if (cargando) return
     onSend(data.text)
     reset()
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="border-t border-gray-800 bg-gray-900 p-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="border-t border-gray-800 bg-gray-950 p-4">
       <div className="mx-auto flex max-w-3xl items-center gap-2 rounded-2xl bg-gray-800 px-3 py-2 ring-1 ring-gray-700 focus-within:ring-blue-500">
         <input
           type="text"
@@ -32,18 +33,17 @@ export default function ChatInput({ onSend, disabled }) {
         <span className={`text-xs ${texto.length > 500 ? 'text-red-400' : 'text-gray-500'}`}>
           {texto.length}/500
         </span>
-        <button
-          type="submit"
-          disabled={disabled}
-          className="rounded-xl bg-blue-600 p-2 hover:bg-blue-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-          aria-label="Enviar"
-        >
-          <SendHorizontal size={20} />
-        </button>
+        {cargando ? (
+          <button type="button" onClick={onStop} className="rounded-xl bg-gray-600 p-2 hover:bg-gray-500 cursor-pointer" aria-label="Detener">
+            <Square size={20} />
+          </button>
+        ) : (
+          <button type="submit" className="rounded-xl bg-blue-600 p-2 hover:bg-blue-500 cursor-pointer" aria-label="Enviar">
+            <SendHorizontal size={20} />
+          </button>
+        )}
       </div>
-      {errors.text && (
-        <p className="mx-auto mt-2 max-w-3xl text-sm text-red-400">{errors.text.message}</p>
-      )}
+      {errors.text && <p className="mx-auto mt-2 max-w-3xl text-sm text-red-400">{errors.text.message}</p>}
     </form>
   )
 }
