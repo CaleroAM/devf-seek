@@ -4,7 +4,7 @@ Mi clon sencillo de ChatGPT/DeepSeek para el módulo de React Avanzado de DEV.F.
 
 - `parte-1` → interfaz del chat con Tailwind y validación con React Hook Form ✅
 - `parte-2` → conexión con la IA local (Ollama), historial de chats, contexto y useReducer ✅
-- `parte-3` → useContext para el estado global
+- `parte-3` → useContext para el estado global ✅
 - `parte-4` → servidor con Express
 
 ## Parte 1
@@ -22,6 +22,16 @@ Mi clon sencillo de ChatGPT/DeepSeek para el módulo de React Avanzado de DEV.F.
 - Componente **History** con los chats anteriores: los puedes abrir, borrar o empezar uno nuevo
 - El estado global va con **Context + useReducer** y se guarda en localStorage
 - Hay un selector por si tienes otros modelos instalados
+
+## Parte 3
+
+- Separé el estado global en **dos contextos** con `createContext` y su Provider envolviendo la app:
+  - `ChatProvider` (useReducer) → chats e historial
+  - `ConfigProvider` → modelo, personalidad del bot, creatividad (temperatura) y si se muestra lo que piensa DeepSeek
+- Cada contexto tiene su hook (`useChat()` y `useConfig()`) que usa `useContext` y avisa si lo usas fuera del Provider
+- Header, Ajustes, Chat y Message leen la configuración directo del contexto, ya no hay que pasar props de un componente a otro (adiós prop drilling)
+- Nuevo panel de ajustes ⚙️ y aviso si Ollama no está corriendo
+- La configuración también se guarda en localStorage
 
 ```bash
 pnpm install

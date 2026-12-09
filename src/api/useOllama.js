@@ -11,7 +11,7 @@ export default function useOllama() {
   const [error, setError] = useState(null)
   const controller = useRef(null)
 
-  const enviar = useCallback(async (historial, modelo) => {
+  const enviar = useCallback(async (historial, { modelo, system, temperatura }) => {
     setCargando(true)
     setRespuesta('')
     setError(null)
@@ -25,11 +25,15 @@ export default function useOllama() {
         signal: controller.current.signal,
         body: JSON.stringify({
           model: modelo,
-          // le mando toda la conversación para que se acuerde del contexto
-          messages: historial.map((m) => ({
-            role: m.sender === 'user' ? 'user' : 'assistant',
-            content: m.text,
-          })),
+          // primero la personalidad y luego toda la conversación para que se acuerde del contexto
+          messages: [
+            ...(system ? [{ role: 'system', content: system }] : []),
+            ...historial.map((m) => ({
+              role: m.sender === 'user' ? 'user' : 'assistant',
+              content: m.text,
+            })),
+          ],
+          options: { temperature: temperatura },
           stream: true,
         }),
       })
